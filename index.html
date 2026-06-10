@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mesurer le Progrès Social — Guide de Terrain pour Enquêteurs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16242B; --ink-2:#1F343C; --ink-3:#2B454F;
+  --paper:#FBFAF6; --card:#FFFFFF; --card-2:#F6F4ED;
+  --text:#1B2A30; --soft:#5C6B70; --faint:#8A969A;
+  --line:#E6E1D5; --line-d:rgba(255,255,255,.10);
+  --bhn:#C2772B; --bhn-t:#F6ECDD;
+  --fow:#2E8B7E; --fow-t:#E1F0ED;
+  --opp:#5557C2; --opp-t:#E8E8F7;
+  --ctx:#6E7E84; --ctx-t:#ECEFF0;
+  --fact:#3A7A8C; --perc:#8A6FB0; --exp:#B5603E;
+  --shadow:0 1px 2px rgba(20,40,48,.05),0 6px 24px rgba(20,40,48,.06);
+  --shadow-lg:0 18px 50px rgba(20,40,48,.16);
+  --sans:'Inter',system-ui,sans-serif; --disp:'Fraunces',Georgia,serif; --mono:'Space Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{font-family:var(--sans);background:var(--paper);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;font-size:16px}
+.dim-bhn{--c:var(--bhn);--ct:var(--bhn-t)} .dim-fow{--c:var(--fow);--ct:var(--fow-t)}
+.dim-opp{--c:var(--opp);--ct:var(--opp-t)} .dim-ctx{--c:var(--ctx);--ct:var(--ctx-t)}
+.shell{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+.side{background:var(--ink);color:#D6E0E3;position:sticky;top:0;height:100vh;overflow-y:auto;padding:30px 20px 40px;border-right:1px solid var(--ink-3)}
+.side::-webkit-scrollbar{width:8px}.side::-webkit-scrollbar-thumb{background:var(--ink-3);border-radius:8px}
+.brand{display:flex;align-items:baseline;gap:9px;margin-bottom:4px}
+.brand .mark{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:#7FB0A8;font-weight:700}
+.brand .ttl{font-family:var(--disp);font-size:20px;font-weight:600;color:#fff;line-height:1.15}
+.brand-sub{font-size:12px;color:#7E9098;margin:6px 0 22px;line-height:1.45}
+.nav-grp{margin-bottom:18px}
+.nav-grp h4{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6E8086;margin:0 0 8px 4px;display:flex;align-items:center;gap:7px}
+.nav-grp h4::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--gc)}
+.nav a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:7px;color:#BFCDD1;text-decoration:none;font-size:13.5px;transition:background .15s,color .15s;line-height:1.3}
+.nav a .n{font-family:var(--mono);font-size:10.5px;color:#6E8086;min-width:18px}
+.nav a:hover{background:var(--ink-2);color:#fff}
+.nav a.active{background:var(--ink-2);color:#fff}
+.nav a.active .n{color:var(--gc,#7FB0A8)}
+.prog-box{margin-top:8px;padding:14px;background:var(--ink-2);border-radius:10px;border:1px solid var(--ink-3)}
+.prog-box .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#8AA0A6;text-transform:uppercase}
+.prog-box .cnt{font-family:var(--disp);font-size:26px;color:#fff;font-weight:600;margin-top:2px}
+.prog-bar{height:6px;background:var(--ink-3);border-radius:6px;overflow:hidden;margin-top:9px}
+.prog-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C2772B,#2E8B7E,#5557C2);transition:width .5s}
+.main{min-width:0}
+.wrap{max-width:920px;margin:0 auto;padding:0 40px}
+section{scroll-margin-top:24px}
+.hero{padding:78px 0 64px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--fow);font-weight:700;margin-bottom:22px}
+.hero h1{font-family:var(--disp);font-weight:600;font-size:clamp(34px,5.2vw,58px);line-height:1.04;letter-spacing:-.015em;color:var(--ink)}
+.hero h1 em{font-style:italic;color:var(--bhn)}
+.hero .lede{font-size:19px;color:var(--soft);max-width:620px;margin-top:24px;line-height:1.55}
+.hero .lede b{color:var(--text);font-weight:600}
+.three-q{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px}
+.three-q .q{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:20px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.three-q .q::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.three-q .q .k{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--c);font-weight:700}
+.three-q .q .t{font-family:var(--disp);font-size:16px;font-weight:600;margin:8px 0 6px;color:var(--ink);line-height:1.22}
+.three-q .q p{font-size:13px;color:var(--soft);line-height:1.45}
+.sec-head{padding:60px 0 8px}
+.sec-head .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);font-weight:700}
+.sec-head h2{font-family:var(--disp);font-size:clamp(26px,3.4vw,38px);font-weight:600;letter-spacing:-.01em;color:var(--ink);margin-top:10px;line-height:1.1}
+.sec-head p.intro{font-size:16.5px;color:var(--soft);margin-top:16px;max-width:680px}
+.fw{margin:30px 0 10px;display:grid;gap:14px}
+.fw .dim{border-radius:14px;padding:22px 22px 20px;background:var(--ct);border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
+.fw .dim .dh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.fw .dim .dh .num{font-family:var(--mono);font-weight:700;font-size:12px;color:#fff;background:var(--c);width:30px;height:30px;border-radius:8px;display:grid;place-items:center}
+.fw .dim .dh .dt{font-family:var(--disp);font-size:20px;font-weight:600;color:var(--ink)}
+.fw .dim .dh .dq{margin-left:auto;font-size:12.5px;font-style:italic;color:var(--soft);max-width:330px;text-align:right}
+.fw .comps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.fw .comps .cp{background:rgba(255,255,255,.7);border:1px solid color-mix(in srgb,var(--c) 25%,transparent);border-radius:9px;padding:11px 12px;font-size:13px;font-weight:500;color:var(--ink)}
+.fw .comps .cp span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--c);text-transform:uppercase;margin-bottom:3px;font-weight:700}
+.maptag{margin-top:20px;background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:16px 18px;font-size:14px;color:var(--soft);display:flex;gap:12px;align-items:flex-start}
+.maptag svg{flex:none;margin-top:2px}
+.maptag b{color:var(--text)}
+.comp{padding-top:54px}
+.comp-head{display:flex;align-items:flex-start;gap:18px;border-top:1px solid var(--line);padding-top:34px}
+.comp-head .bignum{font-family:var(--disp);font-size:46px;font-weight:600;color:var(--c);line-height:.85;flex:none;width:64px}
+.comp-head .ch-body{flex:1;min-width:0}
+.dim-pill{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--c);background:var(--ct);padding:4px 10px;border-radius:20px}
+.dim-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.comp-head h3{font-family:var(--disp);font-size:27px;font-weight:600;color:var(--ink);margin:11px 0 0;letter-spacing:-.01em}
+.comp-head .concept-line{font-size:16px;color:var(--soft);margin-top:8px;max-width:640px}
+.spi-map{font-size:13px;color:var(--soft);margin-top:12px;padding:9px 13px;background:var(--card-2);border-radius:8px;border-left:3px solid var(--c)}
+.spi-map b{color:var(--text);font-weight:600}
+.comp-intro{font-size:15.5px;color:var(--text);margin:22px 0 4px;line-height:1.6;max-width:700px}
+.comp-intro i{color:var(--soft)}
+.craft{margin:20px 0 6px;background:linear-gradient(180deg,#fff,#FCFBF7);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+.craft .ct{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--c);font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.craft p{font-size:14px;color:var(--text);line-height:1.55}
+.inds{margin-top:24px;display:grid;gap:14px}
+.ind{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;transition:box-shadow .2s,transform .2s}
+.ind:hover{box-shadow:var(--shadow-lg);transform:translateY(-1px)}
+.ind-top{display:flex;gap:14px;padding:16px 18px 4px}
+.ind-code{font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;background:var(--ink);padding:5px 9px;border-radius:7px;height:fit-content;letter-spacing:.04em;flex:none}
+.ind-main{flex:1;min-width:0}
+.ind-label{font-family:var(--disp);font-size:18px;font-weight:600;color:var(--ink);line-height:1.2}
+.mtag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:20px;flex:none;height:fit-content}
+.mtag.fact{color:var(--fact);background:#E5EFF1}
+.mtag.perception{color:var(--perc);background:#EFEAF5}
+.mtag.experience{color:var(--exp);background:#F6E8E1}
+.ind-body{padding:6px 18px 18px;display:grid;gap:12px}
+.slab{border-radius:10px;padding:12px 14px}
+.slab .sl{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.slab.read{background:var(--card-2);border:1px solid var(--line)}
+.slab.read .sl{color:var(--soft)}
+.slab.read .qtext{font-family:var(--disp);font-style:italic;font-size:15.5px;color:var(--ink);line-height:1.4}
+.slab.read .qtext::before{content:"\201C";color:var(--faint)}
+.slab.read .qtext::after{content:"\201D";color:var(--faint)}
+.slab.meas{background:var(--ct);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.slab.meas .sl{color:var(--c)}
+.slab.meas .mtext{font-size:14.5px;color:var(--text);line-height:1.5}
+.lens{display:flex;align-items:center;gap:8px;margin:-4px 0 -4px;color:var(--faint);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.lens::before,.lens::after{content:"";height:1px;background:var(--line);flex:1}
+.scale{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.scale .sl{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--faint);width:100%;margin-bottom:2px}
+.chip{font-size:12.5px;background:#fff;border:1px solid var(--line);color:var(--soft);padding:4px 11px;border-radius:20px;font-weight:500}
+.chip.dk{border-style:dashed;color:var(--faint)}
+.roster{margin-top:24px;display:grid;gap:13px}
+.rgrp{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:13px;padding:16px 18px;box-shadow:var(--shadow)}
+.rgrp h5{font-family:var(--disp);font-size:18px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.rgrp .rm{font-size:14px;color:var(--text);line-height:1.5;margin-bottom:8px}
+.rgrp .rwhy{font-size:13.5px;color:var(--soft);line-height:1.5;padding-left:13px;border-left:2px solid var(--ct);margin-bottom:8px}
+.rgrp .rtip{font-size:13px;color:var(--text);background:var(--card-2);border-radius:8px;padding:9px 12px;line-height:1.45}
+.rgrp .rtip b{color:var(--c)}
+.disag{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.disag .d{font-family:var(--mono);font-size:10px;letter-spacing:.06em;background:var(--ct);color:var(--c);padding:4px 10px;border-radius:6px;font-weight:700}
+.quiz{margin-top:26px;background:var(--ink);border-radius:16px;padding:24px 24px 26px;color:#D6E0E3;box-shadow:var(--shadow-lg)}
+.quiz .qh{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--c);font-weight:700;display:flex;align-items:center;gap:8px}
+.quiz h4{font-family:var(--disp);font-size:20px;color:#fff;font-weight:600;margin:8px 0 4px}
+.quiz .qsub{font-size:13px;color:#8FA2A8;margin-bottom:16px}
+.qitem{background:var(--ink-2);border:1px solid var(--ink-3);border-radius:12px;padding:16px;margin-bottom:12px}
+.qitem .qq{font-size:14px;color:#E7EEF0;margin-bottom:12px;line-height:1.4}
+.qitem .qq .qc{font-family:var(--mono);font-size:11px;color:var(--c);font-weight:700;margin-right:6px}
+.qitem .qq em{font-style:italic;color:#fff}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:var(--ink);border:1px solid var(--ink-3);color:#C6D2D6;padding:10px 13px;border-radius:9px;font-family:var(--sans);font-size:13.5px;cursor:pointer;transition:.15s;line-height:1.35}
+.opt:hover{border-color:var(--c);color:#fff}
+.opt:disabled{cursor:default}
+.opt.correct{background:rgba(46,139,126,.18);border-color:#3FA593;color:#CFEFE8}
+.opt.wrong{background:rgba(181,96,62,.16);border-color:#C57A56;color:#F0D6C9}
+.opt .fb{display:block;font-size:11.5px;margin-top:5px;color:#9FB2B8}
+.opt.correct .fb,.opt.wrong .fb{color:inherit;opacity:.85}
+.qdone{font-size:13px;color:#8FA2A8;margin-top:6px}
+.qdone b{color:#fff}
+.review-row{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.btn-rev{font-family:var(--sans);font-size:13.5px;font-weight:600;border:1.5px solid var(--c);color:var(--c);background:transparent;padding:9px 18px;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.15s}
+.btn-rev:hover{background:var(--ct)}
+.btn-rev.done{background:var(--c);color:#fff;border-color:var(--c)}
+.btn-rev .ck{display:none}.btn-rev.done .ck{display:inline}.btn-rev.done .pl{display:none}
+.review-note{font-size:13px;color:var(--faint)}
+.ethics{margin:28px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.ethics .e{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:var(--shadow)}
+.ethics .e .en{font-family:var(--mono);font-size:11px;color:var(--fow);font-weight:700;letter-spacing:.1em}
+.ethics .e h5{font-family:var(--disp);font-size:17px;font-weight:600;color:var(--ink);margin:6px 0 6px}
+.ethics .e p{font-size:13.5px;color:var(--soft);line-height:1.5}
+.closing{padding:64px 0 90px;text-align:center;border-top:1px solid var(--line);margin-top:60px}
+.closing .eyebrow{color:var(--opp)}
+.closing h2{font-family:var(--disp);font-size:clamp(26px,4vw,40px);font-weight:600;color:var(--ink);line-height:1.1;max-width:640px;margin:0 auto;letter-spacing:-.01em}
+.closing h2 em{font-style:italic;color:var(--fow)}
+.closing p{font-size:15px;color:var(--soft);max-width:520px;margin:18px auto 0}
+.foot{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.05em;margin-top:40px;line-height:1.7}
+.menu-btn{display:none}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .side{position:fixed;left:0;top:0;width:280px;z-index:50;transform:translateX(-100%);transition:transform .25s;height:100dvh}
+  .side.open{transform:none;box-shadow:var(--shadow-lg)}
+  .scrim{display:none;position:fixed;inset:0;background:rgba(10,20,24,.5);z-index:40}
+  .scrim.open{display:block}
+  .menu-btn{display:inline-flex;position:fixed;top:14px;left:14px;z-index:30;background:var(--ink);color:#fff;border:none;border-radius:10px;padding:10px 13px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;font-weight:700;cursor:pointer;align-items:center;gap:8px;box-shadow:var(--shadow-lg)}
+  .wrap{padding:0 20px}
+  .hero{padding:70px 0 48px}
+  .three-q{grid-template-columns:1fr}
+  .fw .comps{grid-template-columns:repeat(2,1fr)}
+  .fw .dim .dh .dq{display:none}
+  .ethics{grid-template-columns:1fr}
+  .comp-head{gap:12px}.comp-head .bignum{font-size:34px;width:42px}
+  .ind-top{flex-wrap:wrap}
+}
+@media (max-width:480px){.fw .comps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<button class="menu-btn" id="menuBtn">☰ MENU</button>
+<div class="scrim" id="scrim"></div>
+<div class="shell">
+  <aside class="side" id="side">
+    <div class="brand"><span class="mark">IPS · SPI</span></div>
+    <div class="brand"><span class="ttl">Guide de Terrain</span></div>
+    <div class="brand-sub">Ce que mesure l'Indice de Progrès Social — et pourquoi chaque réponse compte.</div>
+    <nav class="nav" id="nav"></nav>
+    <div class="prog-box">
+      <div class="lbl">Composants révisés</div>
+      <div class="cnt"><span id="pcount">0</span> / <span id="ptotal">13</span></div>
+      <div class="prog-bar"><i id="pbar"></i></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="wrap">
+      <section class="hero" id="start">
+        <div class="eyebrow">Indice de Progrès Social · Formation des Enquêteurs</div>
+        <h1>Vous ne recueillez pas des réponses.<br>Vous mesurez le <em>progrès social</em>.</h1>
+        <p class="lede">Chaque question de votre formulaire est une fenêtre sur un concept plus profond — sécurité, santé, liberté, inclusion. Ce guide parcourt l'enquête <b>composant par composant</b>, pour que vous compreniez non seulement les mots à lire à voix haute, mais <b>ce que chaque item mesure réellement</b>.</p>
+        <div class="three-q" id="threeQ"></div>
+      </section>
+
+      <section id="about">
+        <div class="sec-head">
+          <div class="kicker">Principes fondamentaux</div>
+          <h2>Ce que l'Indice mesure vraiment</h2>
+          <p class="intro">L'Indice de Progrès Social répond à une seule question : <b>une société répond-elle aux besoins réels de ses membres ?</b> Il le fait délibérément sans aucune donnée économique — pas de PIB, pas de revenu. Trois règles structurent chaque indicateur que vous allez collecter.</p>
+        </div>
+        <div class="fw" style="margin-top:22px">
+          <div class="dim dim-fow">
+            <div class="dh"><span class="num">1</span><span class="dt">Des résultats, pas des moyens</span></div>
+            <p style="font-size:14px;color:var(--soft);margin:0">Nous mesurons les résultats dans la vie des gens — si un enfant est réellement vacciné, si l'eau est réellement potable — pas les budgets alloués ni les cliniques construites. Un budget est un moyen ; un enfant en bonne santé est un résultat.</p>
+          </div>
+          <div class="dim dim-bhn">
+            <div class="dh"><span class="num">2</span><span class="dt">Social et environnemental, pas économique</span></div>
+            <p style="font-size:14px;color:var(--soft);margin:0">L'Indice exclut délibérément le revenu et le PIB. Cela nous permet de comparer le progrès social à la richesse économique — et de révéler là où la prospérité s'est, ou non, traduite par de meilleures conditions de vie.</p>
+          </div>
+          <div class="dim dim-opp">
+            <div class="dh"><span class="num">3</span><span class="dt">Actionnable</span></div>
+            <p style="font-size:14px;color:var(--soft);margin:0">Chaque indicateur est quelque chose que les décideurs peuvent réellement changer. C'est pourquoi votre précision est déterminante : des données de terrain fiables pointent directement vers les priorités d'action.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="framework">
+        <div class="sec-head">
+          <div class="kicker">L'architecture</div>
+          <h2>Trois dimensions, douze composants</h2>
+          <p class="intro">Le progrès social se construit en trois étapes — comme une échelle. D'abord la survie, puis les fondements du bien-être, puis la liberté de réaliser son plein potentiel. Chaque étape comprend quatre composants.</p>
+        </div>
+        <div class="fw" id="frameworkGrid"></div>
+        <div class="maptag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#C2772B" stroke-width="1.7"/><path d="M12 8v5M12 16h.01" stroke="#C2772B" stroke-width="1.9" stroke-linecap="round"/></svg>
+          <div><b>Note sur cette enquête.</b> Votre questionnaire est organisé en 13 sections opérationnelles — quelques-unes de plus que les 12 composants officiels. Des sections comme <b>Réseaux de soutien</b> (capital social) et <b>Finance</b> apportent du contexte, et <b>Éducation et Emploi</b> alimente deux composants à la fois. Chaque section ci-dessous indique précisément quelle partie du cadre elle sert.</div>
+        </div>
+      </section>
+
+      <section id="howto">
+        <div class="sec-head">
+          <div class="kicker">Comment utiliser ce guide</div>
+          <h2>Trois choses à garder en tête pour chaque item</h2>
+          <p class="intro">Pour chaque question, distinguez bien ces trois niveaux. Les confondre est l'erreur de terrain la plus fréquente.</p>
+        </div>
+        <div class="inds" style="margin-top:22px">
+          <div class="ind dim-fow">
+            <div class="ind-top"><span class="ind-code">CLÉ</span>
+              <div class="ind-main"><div class="ind-label">Lire · Mesurer · Échelle</div></div>
+            </div>
+            <div class="ind-body">
+              <div class="slab read"><div class="sl">① Ce que vous lisez à voix haute</div><div class="qtext">La formulation exacte. Lisez-la telle qu'elle est écrite — ne paraphrasez pas, n'expliquez pas, ne guidez pas.</div></div>
+              <div class="lens">la question est une fenêtre sur →</div>
+              <div class="slab meas"><div class="sl">② Ce que l'on mesure</div><div class="mtext">Le concept sous-jacent. Gardez-le en tête pour savoir à quoi ressemble une réponse complète et de qualité.</div></div>
+              <div class="scale"><div class="sl">③ L'échelle de réponse</div><span class="chip">Option</span><span class="chip">Option</span><span class="chip dk">Ne sait pas / Pas de réponse</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="maptag" style="margin-top:16px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#2E8B7E" stroke-width="1.6"/><path d="M8 12l3 3 5-6" stroke="#2E8B7E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>Chaque item porte une étiquette indiquant le <b>type</b> de mesure : <span class="mtag fact" style="vertical-align:middle">Fait</span> quelque chose d'observable ou de déclaré, <span class="mtag perception" style="vertical-align:middle">Perception</span> le jugement ou l'opinion du répondant, <span class="mtag experience" style="vertical-align:middle">Vécu</span> si quelque chose lui est réellement arrivé. Connaître le type vous indique si vous enregistrez ce que vous voyez ou strictement ce que dit le répondant.</div>
+        </div>
+      </section>
+
+      <div id="components"></div>
+
+      <section id="ethics">
+        <div class="sec-head">
+          <div class="kicker">Valable pour chaque composant</div>
+          <h2>La discipline de l'enquêteur</h2>
+          <p class="intro">Les concepts ne sont bien mesurés que si vous les collectez bien. Cinq habitudes protègent les données — et les personnes qui répondent.</p>
+        </div>
+        <div class="ethics">
+          <div class="e"><div class="en">01</div><h5>Rester neutre</h5><p>Lisez chaque question et chaque option exactement telles qu'elles sont écrites, sur le même ton égal. Un sourcil levé ou une formulation adoucie peut changer la réponse. Vous êtes un instrument, pas un participant à la conversation.</p></div>
+          <div class="e"><div class="en">02</div><h5>Ne jamais guider</h5><p>N'indiquez pas une « bonne » réponse, ne complétez pas les phrases à la place des gens, ne réagissez pas à ce qu'ils disent. Si quelqu'un hésite, relisez les options — ne suggérez pas une réponse.</p></div>
+          <div class="e"><div class="en">03</div><h5>Respecter « Ne sait pas »</h5><p>« Ne sait pas / Pas de réponse » est toujours une réponse valide, en particulier pour les items sensibles (corruption, violences, dettes). Proposez cette option ; ne forcez jamais quelqu'un à aller au-delà.</p></div>
+          <div class="e"><div class="en">04</div><h5>Distinguer fait et ressenti</h5><p>Sachez si un item demande quelque chose d'observable, de vécu ou d'opiné. Enregistrez une perception telle que le répondant l'exprime — ne la « corrigez » pas avec ce que vous pensez être vrai.</p></div>
+          <div class="e"><div class="en">05</div><h5>Protéger la dignité et le consentement</h5><p>Les personnes partagent des réalités privées. Confirmez le consentement, préservez la confidentialité des réponses, et accueillez les témoignages sensibles avec calme et respect. Précision et considération sont le même savoir-faire.</p></div>
+          <div class="e"><div class="en">06</div><h5>Ancrer chaque réponse</h5><p>Respectez les périodes de rappel (« au cours des 3 derniers mois »), les unités et la zone d'enquête. Une réponse n'a de sens que lorsqu'elle est ancrée dans le temps et le lieu qu'implique la question.</p></div>
+        </div>
+      </section>
+
+      <section class="closing">
+        <div class="eyebrow">Avant d'aller sur le terrain</div>
+        <h2>Lisez les mots. Mesurez le <em>concept</em>. Protégez la personne.</h2>
+        <p>Gardez ces trois choses ensemble et les données que vous rapporterez deviendront un tableau fidèle de la vie des gens — et une carte des endroits où le progrès est le plus attendu.</p>
+        <div class="foot">INDICE DE PROGRÈS SOCIAL · GUIDE DE TERRAIN POUR ENQUÊTEURS<br>CLACDS · INCAE BUSINESS SCHOOL — USAGE PÉDAGOGIQUE</div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+const DATA = [{"id": "housing", "num": "01", "dim": "bhn", "title": "Logement de base", "spi": "Correspond au composant IPS <b>Logement</b>, dans les Besoins Humains Fondamentaux.", "concept": "Si les personnes disposent d'un lieu de vie sûr, sécurisé et bien construit.", "intro": "Le logement est l'une des conditions les plus fondamentales de la dignité humaine. Nous n'évaluons pas l'apparence d'un domicile — nous mesurons s'il protège ses habitants : sécurité d'occupation, espace suffisant, matériaux solides, mode de cuisson propre et électricité fiable. Le rôle de l'enquêteur est de consigner la réalité physique et juridique du foyer, sans la juger.", "craft": "Une grande partie de cette section est factuelle ou observable, non pas une opinion. Consignez ce que vous voyez et ce que le répondant déclare — ne complétez jamais par courtoisie. « Propriétaire » renvoie à la tenure légale, pas à la fierté d'occupation. Pour le surpeuplement, vous avez besoin du nombre exact de personnes et de chambres : posez la question avec tact jusqu'à obtenir des chiffres réels.", "indicators": [{"code": "Q1", "label": "Sécurité d'occupation", "measures": "Si le foyer dispose de droits légalement reconnus et sécurisés sur son logement — la différence entre être propriétaire avec titre et occuper sans titre.", "question": "The house in which you live is...?", "options": ["Taken/invaded", "Rented", "Lent or ceded without title", "Owned without title", "Owned with property title", "Other", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q2", "label": "Surpeuplement", "measures": "Si le logement offre suffisamment d'espace pour ses occupants (plus de trois personnes par chambre est considéré comme du surpeuplement).", "question": "How many people live in this household? (Q2) — and how many bedrooms does it have? (Q4)", "options": ["Persons per bedroom > 3 = overcrowded", "Persons per bedroom ≤ 3 = not overcrowded"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q6", "label": "Solidité structurelle", "measures": "Si le logement est construit avec des matériaux durables qui protègent ses habitants.", "question": "What is the primary construction material of the house?", "options": ["Brick or block", "Cement", "Wood", "Prefabricated/tiles", "Fibrolit/Ricalit", "Natural fibers", "Waste material", "Stone with mud", "Other", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q7", "label": "Qualité du sol", "measures": "Si le sol est une surface finie et hygiénique plutôt que de la terre battue — un indicateur classique de l'adéquation du logement.", "question": "How would you describe the floor in your house?", "options": ["Compacted earth", "Wooden floor", "Concrete floor", "Tiled floor", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q8", "label": "Énergie de cuisson propre", "measures": "Si le foyer cuisine avec un combustible propre, ce qui influe sur la qualité de l'air intérieur et la santé.", "question": "What do you primarily cook with?", "options": ["Gas", "Firewood", "Charcoal", "Electricity", "Briquettes", "Solar cookers", "Biogas", "None (does not cook)", "Other", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q9", "label": "Satisfaction liée au logement", "measures": "Le propre jugement du foyer sur l'adéquation de son logement à ses besoins.", "question": "How satisfied are you with the house you inhabit?", "options": ["Very satisfied", "Satisfied", "Dissatisfied", "Very dissatisfied", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q10", "label": "Accès à l'électricité", "measures": "Si le domicile a accès à l'électricité.", "question": "Do you have access to electricity?", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q10Q10.1", "label": "Fiabilité de l'alimentation électrique", "measures": "La fiabilité de cette électricité — des coupures fréquentes réduisent la valeur du raccordement.", "question": "How frequent are blackouts? (only HH with access to electricity)", "options": ["Always (weekly)", "Most times (monthly)", "Few times", "Never", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q11", "label": "Source d'énergie", "measures": "D'où provient réellement l'électricité du foyer.", "question": "If you do not have electricity, what is your primary source of power? [If no to Q10]", "options": ["Solar", "Kerosene lamps", "Open flames/candles", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}]}, {"id": "water", "num": "02", "dim": "bhn", "title": "Eau et Assainissement", "spi": "Correspond directement au composant IPS <b>Eau et Assainissement</b>, dans les Besoins Humains Fondamentaux.", "concept": "L'accès à une eau potable sûre et à un assainissement protecteur de la santé.", "intro": "Une eau non potable et un assainissement déficient sont parmi les facteurs qui font s'effondrer le plus rapidement la santé d'une communauté. Nous mesurons à la fois l'<i>accès</i> (y a-t-il de l'eau et un service sanitaire ?) et la <i>qualité et la fiabilité</i> (est-elle potable, continue, sans odeur ni résidu ?). La gestion des déchets est incluse car elle fait partie de la même chaîne de santé publique.", "craft": "Distinguez un fait (« l'eau arrive à l'intérieur du logement ») d'une perception (« l'eau est de bonne qualité »). Les deux comptent, mais ce sont des mesures différentes. Ne supposez pas que l'eau courante est sûre — posez la question de qualité systématiquement.", "indicators": [{"code": "Q12", "label": "Accès à l'eau", "measures": "Si de l'eau potable est disponible à l'intérieur du logement.", "question": "Is there a potable water pipe inside the house?", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q12Q12.1", "label": "Fiabilité de l'approvisionnement en eau", "measures": "La continuité de l'approvisionnement en eau.", "question": "Does this water arrive every day? (only for Q12-->YES)", "options": ["Always", "Most of the time", "A few times", "Almost never", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q13", "label": "Type de source d'eau", "measures": "Le type de système sur lequel le foyer se repose pour l'eau.", "question": "What is the type of water supply? [If no to Q12]", "options": ["Public network outside", "Public tap", "Tanker truck", "Well/Borehole", "Spring", "River/Stream", "Rain water", "Bought from vendors", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q14", "label": "Qualité de l'eau", "measures": "Si l'eau est réellement sûre et potable — sans odeur, sans résidu.", "question": "Is the water of good quality (no odors, no residues, potable, transparent)?", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q15", "label": "Type d'assainissement", "measures": "Le type de service sanitaire disponible, qui détermine la protection sanitaire.", "question": "Type of sanitary service/toilet?", "options": ["Toilet with septic tank", "Toilet connected to sewer", "Hole/latrine", "No service (open field)", "Other", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q16", "label": "Élimination des déchets", "measures": "Comment le foyer élimine ses déchets solides.", "question": "How is household garbage primarily eliminated?", "options": ["Garbage collection truck", "Buried", "Thrown in vacant lot", "Thrown in river/lake", "Burned", "Other", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q17", "label": "Comportement de recyclage", "measures": "Si les déchets sont recyclés — un signal de durabilité.", "question": "Do you recycle or separate garbage in your home?", "options": ["Always", "Most of the time", "A few times", "Never", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q18", "label": "Problème de déchets dans la communauté", "measures": "Si les déchets non collectés constituent un problème à l'échelle communautaire.", "question": "How serious is the garbage situation in your community?", "options": ["Very serious", "Fairly serious", "Somewhat serious", "Not serious", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}]}, {"id": "health", "num": "03", "dim": "bhn", "title": "Nutrition et Soins Médicaux de Base", "spi": "Correspond à <b>Nutrition et Soins Médicaux de Base</b> (Besoins Humains Fondamentaux) ; certains items informent aussi <b>Santé et Bien-être</b> (Fondements du Bien-être).", "concept": "Si les personnes peuvent survivre et rester en bonne santé : sécurité alimentaire, santé des enfants, accès aux soins.", "intro": "Ce composant pose la question la plus fondamentale de toutes — les gens peuvent-ils rester en vie et en bonne santé ? Il couvre les soins médicaux et la vaccination des enfants, l'insécurité alimentaire, le poids des maladies dans le foyer, et l'accessibilité aux soins d'urgence et de routine. Les items sur les maladies chroniques, l'obésité et le suicide dépassent la simple survie pour aborder la santé à plus long terme.", "craft": "Plusieurs items ici sont sensibles (insécurité alimentaire, maladie chronique, suicide dans la communauté). Gardez un ton stable et non-jugeant. L'insécurité alimentaire utilise une période de rappel (« au cours des 3 derniers mois ») et une échelle de fréquence — lisez la période et toutes les options pour que la réponse soit ancrée, pas devinée.", "indicators": [{"code": "Q19", "label": "Soins médicaux pour les enfants", "measures": "Si les enfants peuvent obtenir les soins médicaux de routine dont ils ont besoin.", "question": "How often do the children in this household have, or have had, the opportunity to receive medical care from a qualified healthcare provider?", "options": ["Always", "Most times", "Few times", "Never", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q20", "label": "Vaccination des enfants", "measures": "Si les enfants sont vaccinés — mesure de première ligne des soins médicaux de base.", "question": "Have children in the household received all vaccines for their age?", "options": ["Yes", "No", "Does not apply (no children in the household)", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q21", "label": "Prévalence de l'obésité", "measures": "Prévalence perçue de l'obésité, indicateur de la nutrition et de la santé à long terme.", "question": "In your opinion, regarding problems due to weight and obesity, how serious is the situation in this community?", "options": ["Very serious", "Serious", "Somewhat serious", "Not serious", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q22", "label": "Maladies respiratoires", "measures": "Poids des maladies respiratoires dans le foyer, souvent lié à la qualité de l'air et du combustible de cuisson.", "question": "Are respiratory diseases common in your home (flu, asthma, allergies, bronchitis, etc.)?", "options": ["Very common", "Fairly common", "Fairly uncommon", "Uncommon", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q23", "label": "Poids des maladies chroniques", "measures": "Si des membres du foyer vivent avec une maladie chronique.", "question": "Does any member of this household suffer from a chronic disease (cardiovascular problems, cancer, diabetes or chronic respiratory diseases) that requires specialized medical attention?", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q23Q23.1", "label": "Prise en charge des maladies chroniques", "measures": "Si les personnes atteintes de maladies chroniques peuvent accéder à des soins continus.", "question": "Is that person receiving specialized care? [If yes to Q23 chronic disease]", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q24", "label": "Accès aux soins d'urgence", "measures": "Si le foyer peut accéder aux soins médicaux d'urgence en cas de besoin.", "question": "Do all members of your household have guaranteed access to emergency medical care?", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q25", "label": "Distance aux soins", "measures": "La distance entre le foyer et un hôpital ou dispensaire — la proximité détermine l'accès réel.", "question": "How long does it take to get from your house to where you can receive medical care?", "options": ["<15 min", "15–30 min", "30–60 min", "60–90 min", ">90 min", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q26", "label": "Insécurité alimentaire", "measures": "Si le foyer a manqué de nourriture faute d'argent — mesure centrale du risque nutritionnel.", "question": "In the last 3 months, did your household ever run out of food due to lack of money?", "options": ["Many times (weekly)", "Several times (monthly)", "Almost never", "Never", "Don't know/No Response"], "mtype": "experience", "mtype_fr": "Vécu"}, {"code": "Q27", "label": "Décès sur la route", "measures": "Fréquence perçue des décès sur la route — signal de santé et de sécurité communautaire.", "question": "In the last 12 months, have you heard of deaths due to traffic accidents in your community?", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "experience", "mtype_fr": "Vécu"}, {"code": "Q28", "label": "Blessures liées aux accidents de la route", "measures": "Fréquence des blessures liées aux accidents de la route.", "question": "How frequent are serious injuries or deaths from pedestrian accidents or other motor vehicles accidents in your community?", "options": ["Very frequent", "Fairly frequent", "Infrequent", "Not at all frequent", "Don't know/No Response"], "mtype": "experience", "mtype_fr": "Vécu"}, {"code": "Q29", "label": "Prévalence du suicide", "measures": "Occurrence perçue du suicide — un signal de santé mentale sensible mais important.", "question": "In the last 10 years, are you aware of any suicides in your community?", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "experience", "mtype_fr": "Vécu"}]}, {"id": "safety", "num": "04", "dim": "bhn", "title": "Sécurité Personnelle", "spi": "Correspond au composant IPS <b>Sécurité Personnelle</b>, dans les Besoins Humains Fondamentaux.", "concept": "L'exposition réelle à la criminalité et à la violence, ainsi que le sentiment subjectif de sécurité.", "intro": "La sécurité a deux visages et nous mesurons les deux. La <b>victimisation</b> (Q30) demande si des choses se sont effectivement produites — vol, agression, menaces, escroqueries. La <b>sécurité perçue</b> (Q31–Q32) demande à quel point les gens se sentent en <i>sécurité</i> dans différents endroits. Une communauté peut être statistiquement sûre tout en semblant dangereuse, ou l'inverse — cet écart est lui-même un résultat.", "craft": "Les items de victimisation sont émotionnellement chargés. Posez la question clairement, ne réagissez pas à la réponse, et ne forcez jamais quelqu'un à témoigner. Gardez à l'esprit la différence entre « avoir vécu un événement » et « se sentir en danger » — les répondants peuvent les mélanger, donc ancrez chaque question à sa formulation exacte.", "indicators": [{"code": "Q30.1", "label": "Vol au domicile (vécu)", "measures": "Si le foyer a effectivement subi un vol à domicile.", "question": "In the last 12 months, have you or any household member been a victim of any of the following crimes:", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "experience", "mtype_fr": "Vécu"}, {"code": "Q30.2", "label": "Vol dans la rue (vécu)", "measures": "Si une personne a été volée dans la rue.", "question": "In the last 12 months, have you or any household member been a victim of any of the following crimes:", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "experience", "mtype_fr": "Vécu"}, {"code": "Q30.3", "label": "Agression physique (vécue)", "measures": "Si une personne a subi une agression physique.", "question": "In the last 12 months, have you or any household member been a victim of any of the following crimes:", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "experience", "mtype_fr": "Vécu"}, {"code": "Q30.4", "label": "Menace avec arme (vécue)", "measures": "Si une personne a été menacée avec une arme.", "question": "In the last 12 months, have you or any household member been a victim of any of the following crimes:", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "experience", "mtype_fr": "Vécu"}, {"code": "Q30.5", "label": "Victime d'escroquerie", "measures": "Si une personne a été victime d'une escroquerie.", "question": "In the last 12 months, have you or any household member been a victim of any of the following crimes:", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "experience", "mtype_fr": "Vécu"}, {"code": "Q31.1", "label": "Sécurité perçue — domicile", "measures": "À quel point les personnes se sentent en sécurité chez elles.", "question": "In terms of crime, do you feel safe or unsafe in the following areas of your community:", "options": ["Safe", "Unsafe", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q31.2", "label": "Sécurité perçue — travail", "measures": "À quel point les personnes se sentent en sécurité sur leur lieu de travail.", "question": "In terms of crime, do you feel safe or unsafe in the following areas of your community:", "options": ["Safe", "Unsafe", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q31.3", "label": "Sécurité perçue — rues", "measures": "À quel point les personnes se sentent en sécurité dans la rue.", "question": "In terms of crime, do you feel safe or unsafe in the following areas of your community:", "options": ["Safe", "Unsafe", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q31.4", "label": "Sécurité perçue — transports", "measures": "À quel point les personnes se sentent en sécurité dans les transports publics.", "question": "In terms of crime, do you feel safe or unsafe in the following areas of your community:", "options": ["Safe", "Unsafe", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q31.5", "label": "Sécurité perçue — espaces verts", "measures": "À quel point les personnes se sentent en sécurité dans les parcs et espaces publics.", "question": "In terms of crime, do you feel safe or unsafe in the following areas of your community:", "options": ["Safe", "Unsafe", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q32", "label": "Sécurité perçue globale", "measures": "Le jugement global du répondant sur la sécurité de la vie dans sa communauté.", "question": "In your opinion, life in your community is…", "options": ["Very safe", "Fairly safe", "Unsafe", "Very unsafe", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}]}, {"id": "info", "num": "05", "dim": "fow", "title": "Information et Communication", "spi": "Correspond à <b>Accès à l'Information et aux Communications</b>, dans les Fondements du Bien-être.", "concept": "Si les personnes peuvent se connecter, accéder à internet et rester informées.", "intro": "Pouvoir communiquer et accéder à l'information est un fondement de tout autre type de progrès — travail, apprentissage, vie civique, sécurité. Nous mesurons la possession d'appareils, l'accès à internet et les médias que les gens utilisent réellement pour s'informer. L'enjeu est la connectivité et l'accès à l'information, pas la possession d'appareils pour elle-même.", "craft": "Les items d'utilisation des médias (Q36) lisent chaque canal séparément avec une échelle de fréquence — ne les regroupez pas. Un foyer peut avoir un téléphone (Q33) sans accès internet (Q34) ; maintenez cette distinction.", "indicators": [{"code": "Q33", "label": "Possession d'un téléphone", "measures": "Si le foyer possède un téléphone mobile.", "question": "How many people in your house have a mobile/cell phone?", "options": ["0", "1", "2", "3", "4", "5", "6", "7", "8 o more", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q34", "label": "Internet mobile", "measures": "Si ce téléphone peut accéder à internet.", "question": "How many of those mobile phones have access to Internet?", "options": ["0", "1", "2", "3", "4", "5", "6", "7", "8 or more", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q35", "label": "Informatique à domicile", "measures": "Si le foyer dispose d'un ordinateur avec internet.", "question": "Do you have a computer with Internet access in your home?", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q36.1", "label": "Utilisation des médias — TV", "measures": "À quelle fréquence le foyer utilise la télévision pour s'informer.", "question": "Which forms of media do you use most to keep informed? I am going to read off different forms of media so you can tell me if you use them or not.", "options": ["Daily", "Weekly", "Monthly", "Rarely", "Never", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q36.2", "label": "Utilisation des médias — radio", "measures": "À quelle fréquence la radio est utilisée pour s'informer.", "question": "Which forms of media do you use most to keep informed? I am going to read off different forms of media so you can tell me if you use them or not.", "options": ["Daily", "Weekly", "Monthly", "Rarely", "Never", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q36.3", "label": "Utilisation des médias — journaux", "measures": "À quelle fréquence les journaux sont utilisés pour s'informer.", "question": "Which forms of media do you use most to keep informed? I am going to read off different forms of media so you can tell me if you use them or not.", "options": ["Daily", "Weekly", "Monthly", "Rarely", "Never", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q36.4", "label": "Utilisation des médias — internet", "measures": "À quelle fréquence internet est utilisé pour s'informer.", "question": "Which forms of media do you use most to keep informed? I am going to read off different forms of media so you can tell me if you use them or not.", "options": ["Daily", "Weekly", "Monthly", "Rarely", "Never", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q36.5", "label": "Utilisation des médias — réseaux sociaux", "measures": "À quelle fréquence les réseaux sociaux sont utilisés pour s'informer.", "question": "Which forms of media do you use most to keep informed? I am going to read off different forms of media so you can tell me if you use them or not.", "options": ["Daily", "Weekly", "Monthly", "Rarely", "Never", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}]}, {"id": "env", "num": "06", "dim": "fow", "title": "Qualité Environnementale", "spi": "Correspond à <b>Qualité Environnementale</b>, dans les Fondements du Bien-être.", "concept": "La qualité de l'environnement local dans lequel les gens vivent et sa durabilité.", "intro": "Un environnement sain est le socle du bien-être à long terme. Nous mesurons l'accès et l'entretien des espaces verts, la qualité perçue de l'air près du domicile et dans la communauté, la présence et la propreté des plans d'eau, et — pour cette région — la menace de désertification et les réponses qu'elle génère. Il s'agit essentiellement de perceptions des conditions environnementales locales.", "craft": "Les items de qualité de l'air et de propreté sont des perceptions, pas des relevés instrumentaux — consignez le jugement du répondant tel qu'il est exprimé. La chaîne désertification (Q42→Q43→Q44) va du problème aux actions, puis aux programmes ; respectez l'ordre pour que la logique soit cohérente.", "indicators": [{"code": "Q37", "label": "Accès aux espaces verts", "measures": "Si la communauté dispose de parcs et d'espaces verts.", "question": "In your opinion, are there enough green areas or parks in your community?", "options": ["Many", "Enough", "Few", "None", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q38", "label": "Entretien des espaces verts", "measures": "Si ces espaces verts sont réellement entretenus.", "question": "Are those green areas or parks clean and well-maintained?", "options": ["Much", "Quite a bit", "Little", "None", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q39", "label": "Qualité de l'air — domicile", "measures": "Perception de la salubrité de l'air autour du domicile.", "question": "In your opinion, to what degree do you think the air near your home is healthy and of good quality?", "options": ["Very healthy", "Fairly healthy", "Somewhat healthy", "Unhealthy", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q40", "label": "Qualité de l'air — communauté", "measures": "Qualité de l'air perçue dans l'ensemble de la communauté.", "question": "Is the air in your community clean and free of smoke and odors?", "options": ["Very clean", "Fairly clean", "Somewhat clean", "Not clean", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q41", "label": "Présence de plans d'eau", "measures": "Si des rivières ou des lacs se trouvent dans la communauté.", "question": "Are there any rivers, lakes or watersheds in this community?", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q41.1", "label": "Propreté des plans d'eau", "measures": "La propreté de ces plans d'eau.", "question": "If yes, how adequate is their quality and cleanliness? [If yes to Q41 presence of river/lakes/watersheds in the community]", "options": ["Very adequate", "Adequate", "Somewhat adequate", "Not adequate at all", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q42", "label": "Menace de désertification", "measures": "Si la désertification affecte la communauté.", "question": "Do you think land degradation / desertification is a problem in your community?", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q43", "label": "Actions contre la désertification", "measures": "Si des mesures sont prises sur le terrain.", "question": "Do you think there are enough actions in your community to combat land degradation and desertification?", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q44", "label": "Programmes contre la désertification", "measures": "Si des programmes formels existent pour y remédier.", "question": "Do you know if your community has programs to raise awareness about protecting land and combating desertification?", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}]}, {"id": "rights", "num": "07", "dim": "opp", "title": "Droits Personnels", "spi": "Correspond au composant IPS <b>Droits Personnels</b>, dans les Opportunités.", "concept": "Si les personnes peuvent exercer leurs droits civiques et politiques, et accéder aux biens publics.", "intro": "L'opportunité commence par des droits que les gens peuvent réellement exercer : accès à l'information publique, vote, liberté d'expression et d'association, vie culturelle et sportive, mobilité via les transports publics, respect de la propriété privée et accès au crédit. Nous mesurons si ces droits sont réels dans la vie quotidienne, non s'ils existent sur le papier.", "craft": "De nombreux items portent sur le <i>respect de</i> ou la <i>capacité à exercer</i> un droit — c'est l'expérience vécue du répondant, qui peut différer du droit formel. Lisez l'échelle en entier ; les gradations « beaucoup / assez / peu / pas du tout » portent le signal.", "indicators": [{"code": "Q45", "label": "Accès à l'information publique", "measures": "Si les gens peuvent obtenir des informations détenues par les institutions publiques.", "question": "When you want information about how local government or public institutions work, do you think you will be provided with it?", "options": ["Always", "Most of the time", "Sometimes", "Never", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q46", "label": "Participation électorale", "measures": "Si les gens participent aux élections.", "question": "During the last elections, did you participate and vote?", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q47", "label": "Liberté d'expression", "measures": "Dans quelle mesure le droit d'exprimer librement ses opinions est respecté.", "question": "How much respect is given to people like you for the right to express opinions freely in your community?", "options": ["A lot", "Quite a bit", "Little", "No respect", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q48", "label": "Liberté d'association", "measures": "Si les gens peuvent s'associer et s'organiser librement.", "question": "To what extent is the right to join or participate in trade unions, political parties, or other groups respected in your community?", "options": ["A lot", "Quite a bit", "Little", "No respect", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q49", "label": "Offre culturelle", "measures": "À quelle fréquence des activités culturelles sont proposées.", "question": "How often are cultural or recreational activities, to which you and your family can assist, carried out in your community?", "options": ["Very often", "Often", "Not often", "Rarely", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q50", "label": "Participation culturelle", "measures": "Si les gens participent réellement à la vie culturelle.", "question": "How many people in this community participate in cultural and recreational activities?", "options": ["A lot", "Some", "A few", "None", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q51", "label": "Infrastructures sportives", "measures": "Si des infrastructures sportives existent dans la communauté.", "question": "Are there enough sports facilities and activities in the district?", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q52", "label": "Pratique sportive", "measures": "Si les gens pratiquent un sport.", "question": "How often do members of your household participate in sports?", "options": ["Very often", "Often", "Not often", "Rarely", "Never", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q53", "label": "Transport local", "measures": "Disponibilité des transports en commun au sein de la communauté.", "question": "How easy or difficult is it to access public transportation within your community?", "options": ["Very easy", "Easy", "Difficult", "Very difficult", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q54", "label": "Transport entre communautés", "measures": "Transports en commun vers d'autres communautés — mobilité et accès.", "question": "How easy or difficult is it to access public transportation to other communities?", "options": ["Very easy", "Easy", "Difficult", "Very difficult", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q55", "label": "Droits de propriété", "measures": "Si la propriété privée est respectée.", "question": "To what extent is private property respected in your community (homes, businesses, land, etc. are not invaded or vandalized)?", "options": ["A lot", "Quite a bit", "A little", "Not at all", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q56", "label": "Accès au crédit", "measures": "La difficulté à obtenir un prêt professionnel — un obstacle aux opportunités économiques.", "question": "If you have or want to start a business, how easy is it to get a loan, obtain advice and complete the necessary paperwork?", "options": ["Very easy", "Easy", "Difficult", "Very difficult", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}]}, {"id": "freedom", "num": "08", "dim": "opp", "title": "Liberté et Choix Personnels", "spi": "Correspond à <b>Liberté et Choix Personnels</b>, dans les Opportunités.", "concept": "Si les personnes sont libres de toute coercition et peuvent prendre leurs propres décisions de vie.", "intro": "Ce composant mesure la liberté dans son sens le plus profond : la capacité à prendre des décisions sur sa propre vie, et la liberté face à la coercition — travail forcé, travail des enfants, violence domestique et corruption. Un niveau de progrès social élevé signifie que les gens choisissent leur voie sans exploitation ni obligation de payer des pots-de-vin pour accéder à ce qui leur revient de droit.", "craft": "C'est la section la plus sensible de l'instrument. Les items touchent à la maltraitance, au travail des enfants et à la corruption. Utilisez exactement la formulation neutre telle qu'elle est écrite, n'exprimez jamais de jugement, et respectez toute réticence à répondre — « Ne sait pas / Pas de réponse » est toujours un choix légitime et doit être proposé, pas contourné.", "indicators": [{"code": "Q57", "label": "Autonomie personnelle", "measures": "Dans quelle mesure les gens se sentent libres de prendre leurs propres décisions — le cœur de la liberté personnelle.", "question": "How free do you feel to act and make decisions about your life?", "options": ["Very", "Fairly", "Little", "None", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q58", "label": "Travail forcé", "measures": "Si le travail forcé existe — mesure directe de la coercition.", "question": "Have you heard of cases of exploitation, forced labor or human trafficking in your community?", "options": ["Very often", "Often", "Not often", "Rarely", "Never", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q59", "label": "Maltraitance par le travail des enfants", "measures": "Si des enfants sont soumis à des abus liés au travail.", "question": "Have you heard of cases of child labor abuse in this community?", "options": ["Very often", "Often", "Not often", "Rarely", "Never", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q60", "label": "Violence domestique", "measures": "Prévalence perçue de la violence domestique.", "question": "Have you heard of acts of domestic violence in your community?", "options": ["Very often", "Often", "Not often", "Rarely", "Never", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q61", "label": "Violences faites aux femmes", "measures": "Prévalence perçue des violences domestiques faites aux femmes spécifiquement.", "question": "Do you think women in this community are victims of domestic abuse?", "options": ["Very often", "Often", "Not often", "Rarely", "Never", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q62", "label": "Travail des enfants (moins de 15 ans)", "measures": "Si des enfants de moins de 15 ans travaillent.", "question": "In the last 12 months, have you known of children (under 15) engaging in paid or unpaid economic activities?", "options": ["Very often", "Often", "Not often", "Rarely", "Never", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q63", "label": "Fréquence du travail des enfants", "measures": "Fréquence du travail des enfants.", "question": "How easy is it to find children who do paid work in your community?", "options": ["Very easy", "Easy", "Difficult", "Very difficult", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q64", "label": "Victime de corruption", "measures": "Si le foyer a dû payer un pot-de-vin ou a été victime de corruption.", "question": "Have you or anyone in your family been victims of corruption (e.g., paying a bribe) in the last 12 months?", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "experience", "mtype_fr": "Vécu"}]}, {"id": "inclusion", "num": "09", "dim": "opp", "title": "Inclusion", "spi": "Correspond au composant IPS <b>Inclusion</b>, dans les Opportunités.", "concept": "Si tout le monde — quelle que soit son identité de genre, son âge, son origine ou son handicap — est traité équitablement et peut participer.", "intro": "L'inclusion interroge si le progrès atteint tout le monde. Nous mesurons le traitement égal perçu des hommes et des femmes, le respect des immigrés, des personnes âgées et des personnes handicapées, et si les femmes, les jeunes et d'autres groupes ont réellement la possibilité de diriger, d'apprendre, de travailler et de circuler librement. On cherche à savoir si une société laisse quelqu'un de côté.", "craft": "Ces items portent sur l'<i>équité perçue envers des groupes</i>, souvent des groupes auxquels le répondant n'appartient pas. Lisez chaque affirmation de manière neutre et laissez l'échelle accords/désaccords faire le travail — ne nuancez pas ou ne renforcez pas la formulation selon qui se trouve devant vous.", "indicators": [{"code": "Q65", "label": "Progrès perçu", "measures": "Si les gens estiment que la qualité de vie s'est améliorée sur une décennie — trajectoire globale.", "question": "The quality of life in this community has improved over the last 10 years.", "options": ["Strongly agree", "Agree", "Disagree", "Strongly disagree", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q66", "label": "Égalité de genre", "measures": "Si les hommes et les femmes sont traités de manière égale.", "question": "The women of this community have the same opportunities and are treated as equals to men.", "options": ["Strongly agree", "Agree", "Disagree", "Strongly disagree", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q67", "label": "Inclusion des immigrés", "measures": "Si les immigrés sont respectés et inclus.", "question": "Immigrants in this community are treated with the same respect and have the same rights as any other person.", "options": ["Strongly agree", "Agree", "Disagree", "Strongly disagree", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q68", "label": "Respect des personnes âgées", "measures": "Si les personnes âgées sont respectées.", "question": "The elderly people (60 years and older) in this community are treated with respect and their opinions are taken into account in family and community decisions.", "options": ["Strongly agree", "Agree", "Disagree", "Strongly disagree", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q69", "label": "Femmes en position de leadership", "measures": "Si les femmes peuvent accéder à des postes de responsabilité.", "question": "Women in this community can become leaders and take on a position of responsibility in any field they choose.", "options": ["Strongly agree", "Agree", "Disagree", "Strongly disagree", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q70", "label": "Accès à l'éducation / formation", "measures": "Si les gens ont la possibilité de suivre une formation scolaire ou professionnelle.", "question": "The younger family members have the opportunity to pursue education or vocational training if they choose.", "options": ["Strongly agree", "Agree", "Disagree", "Strongly disagree", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q71", "label": "Opportunités de carrière pour les femmes", "measures": "Si les femmes peuvent spécifiquement poursuivre une carrière.", "question": "Women in this community can easily pursue a professional career or engage in economic activity.", "options": ["Strongly agree", "Agree", "Disagree", "Strongly disagree", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q72", "label": "Opportunités économiques pour les jeunes", "measures": "Si les jeunes ont des opportunités économiques.", "question": "Young people (15–29 years old) in this community have real opportunities to participate in economic activities, community organizations, or local initiatives.", "options": ["Strongly agree", "Agree", "Disagree", "Strongly disagree", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q73", "label": "Accessibilité pour les personnes handicapées", "measures": "Si les personnes handicapées peuvent se déplacer avec aisance.", "question": "People with disabilities in this community can move around easily without restrictions and without danger.", "options": ["Strongly agree", "Agree", "Disagree", "Strongly disagree", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q74", "label": "Liberté de mouvement des femmes", "measures": "Si les femmes peuvent circuler librement.", "question": "Women in this community can move freely and participate in public spaces (market, meetings, services) without restrictions or social pressure.", "options": ["Strongly agree", "Agree", "Disagree", "Strongly disagree", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q75", "label": "Accès des jeunes à l'emploi qualifié", "measures": "Si les jeunes ont accès à une formation technique et à des emplois qualifiés.", "question": "Young people who complete their basic education here have real access to technical training or employment opportunities near where they live.", "options": ["Strongly agree", "Agree", "Disagree", "Strongly disagree", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q76", "label": "Soutien aux personnes âgées", "measures": "Si les personnes âgées reçoivent un soutien adéquat.", "question": "Elderly people in this community have access to basic health care and receive support from family or neighbors when needed.", "options": ["Strongly agree", "Agree", "Disagree", "Strongly disagree", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}]}, {"id": "support", "num": "10", "dim": "fow", "title": "Réseaux de Soutien et Capital Social", "spi": "Contribue à <b>Santé et Bien-être</b> et aux mesures du capital social dans les Fondements du Bien-être.", "concept": "La force de la confiance et du soutien mutuel entre voisins.", "intro": "Le capital social — confiance, réciprocité, fierté du lieu — est un moteur discret mais puissant du bien-être et de la résilience. Nous mesurons dans quelle mesure les gens font confiance à leurs voisins pour les aider en cas de crise, s'ils demanderaient de l'aide, combien ils sont fiers de leur communauté et à quelle fréquence ils interagissent réellement avec leurs voisins. Des réseaux solides aident les communautés à absorber les chocs.", "craft": "Ce sont des perceptions relationnelles. Centrez-les sur la confiance ressentie et le comportement propre du répondant, pas sur une opinion abstraite sur « les gens en général ».", "indicators": [{"code": "Q77", "label": "Confiance dans les voisins", "measures": "Dans quelle mesure les gens font confiance à leurs voisins pour les aider en cas de crise — capital social fondamental.", "question": "How confident are you that your neighbors will help if you have a personal or family problem?", "options": ["Very confident", "Quite confident", "Somewhat confident", "Not at all confident", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q78", "label": "Disposition à demander de l'aide", "measures": "Si les gens demanderaient effectivement de l'aide à un voisin.", "question": "Do you feel comfortable asking your neighbors for help?", "options": ["Very comfortable", "Quite comfortable", "Somewhat comfortable", "Not at all comfortable", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q79", "label": "Fierté de la communauté", "measures": "Si les gens ressentent de la fierté pour leur communauté.", "question": "Are you proud of your community?", "options": ["Much", "Quite a bit", "Little", "None", "Don't know/No Response"], "mtype": "perception", "mtype_fr": "Perception"}, {"code": "Q80", "label": "Contact avec les voisins", "measures": "À quelle fréquence les gens interagissent réellement avec leurs voisins.", "question": "Do you often talk to or spend time with your neighbors?", "options": ["Very often", "Often", "Not often", "Rarely", "Never", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}]}, {"id": "education", "num": "11", "dim": "fow", "title": "Éducation et Emploi", "spi": "Alimente <b>Accès aux Connaissances de Base</b> (Fondements) et <b>Accès à l'Éducation Supérieure</b> (Opportunités), via le recensement des ménages.", "concept": "Le niveau d'instruction et la situation sur le marché du travail de chaque membre du foyer, par sexe et âge.", "intro": "Il s'agit du recensement des ménages (Q81) : un enregistrement personne par personne du niveau d'instruction, de la situation professionnelle, de l'occupation et de l'activité économique. Il est délibérément désagrégé par sexe et cohorte d'âge (enfants, adolescents, jeunes adultes, adultes) afin que nous puissions détecter les inégalités — par exemple si les filles atteignent le secondaire au même taux que les garçons, ou si les jeunes adultes parviennent à trouver du travail.", "craft": "Le recensement est répétitif et détaillé — la précision prime sur la rapidité. Consignez le niveau le plus élevé <i>complété</i> par opposition à <i>en cours</i> avec exactitude, et enregistrez chaque membre dans la bonne cohorte d'âge et de sexe. La désagrégation est l'objectif même : un total ménage unique masque l'inégalité que nous cherchons à détecter.", "roster": true, "roster_groups": [["Niveau d'instruction", "Le niveau de scolarité le plus élevé atteint par chaque membre, distinguant <b>complété</b> et <b>incomplet</b> à chaque étape (aucun/analphabète, primaire, collège et lycée, technique, université). Enregistré pour les adultes, les jeunes adultes, les adolescents et les enfants, et ventilé par sexe.", "L'éducation est le prédicteur individuel le plus fort du bien-être futur et de la mobilité. La désagrégation par sexe et âge révèle si l'accès s'élargit ou si les filles et les jeunes sont laissés pour compte.", "Ne pas arrondir à la hausse. « Primaire complet » signifie que le cycle a été achevé ; si un enfant est en cours de cycle, c'est « incomplet ». Placez chaque personne dans la bonne cohorte d'âge avant d'enregistrer."], ["Situation professionnelle et emploi", "Si chaque membre en âge de travailler est employé, au chômage ou hors de la population active, par sexe et cohorte d'âge.", "L'emploi convertit la capacité en moyens de subsistance. Le statut des femmes et des jeunes expose l'exclusion du marché du travail que les chiffres au niveau du ménage masqueraient.", "Définissez « travailler » selon la règle de l'enquête, pas selon la fierté ou la modestie du répondant — le travail informel et non rémunéré compte là où l'instrument le prévoit."], ["Catégorie socioprofessionnelle", "Le type de travail exercé par les membres — leur catégorie professionnelle — également ventilé par sexe et âge.", "L'occupation signale la qualité et la sécurité du travail, pas seulement sa présence.", "Utilisez l'activité principale réelle du répondant ; si quelqu'un exerce plusieurs activités, enregistrez la principale telle que définie par l'instrument."], ["Activité sectorielle (Mines / Tasiat)", "Si les membres travaillent dans les mines ou pour l'employeur local spécifique (Tasiat), ventilé par sexe et âge. Il s'agit d'un module contextuel adapté à la zone d'étude.", "Dans une zone d'économie extractive, la dépendance à un seul secteur ou employeur est un signal clé de vulnérabilité et d'inégalité.", "Ce module est localement spécifique — confirmez que vous utilisez les définitions locales correctes de l'activité et de l'employeur avant de coder."]], "indicators": []}, {"id": "finance", "num": "12", "dim": "ctx", "title": "Finance et Endettement", "spi": "Un <b>module contextuel</b> : inclusion financière et dette des ménages qui enrichissent l'interprétation des opportunités et de la vulnérabilité.", "concept": "L'accès aux services financiers et le niveau d'endettement du foyer.", "intro": "L'inclusion financière et l'endettement ne sont pas des composants IPS à proprement parler, mais ils constituent un contexte puissant. Posséder un compte bancaire ou de mobile money, la présence et la finalité des dettes, l'utilisation du crédit — tout cela nous renseigne sur la résilience du foyer et sa capacité à investir dans son propre progrès. Ces éléments se lisent aux côtés des composants principaux, pas comme un score à part entière.", "craft": "Les questions d'argent peuvent sembler intrusives. Commencez par les questions neutres d'accès, gardez un ton factuel, et rappelez clairement que « préfère ne pas répondre » est toujours disponible.", "indicators": [{"code": "Q82", "label": "Inclusion financière", "measures": "Si le foyer possède un compte bancaire ou de mobile money.", "question": "Do you have a bank account or mobile money account (e.g., Moov, Mauritel)?", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q83", "label": "Endettement du foyer", "measures": "Si le foyer est endetté.", "question": "Do you have debts with banks, microfinance or informal lenders?", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q84", "label": "Objet de l'emprunt", "measures": "À quoi sert la dette — investissement ou gestion de crise.", "question": "Purpose of the loan? (if yes to Q83)", "options": ["Car", "Household items", "Consolidate debt", "Mortgage", "Work tools", "Health expenses", "School expenses", "Food expenses", "Other", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q85", "label": "Accès au crédit", "measures": "Si le foyer utilise une carte de crédit.", "question": "Do you have a credit card?", "options": ["Yes", "No", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q86", "label": "Dette informelle", "measures": "Les autres formes de dette du foyer.", "question": "Do you have debt in other establishments?", "options": ["Local store", "School", "Pharmacy", "Other", "None", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}]}, {"id": "context", "num": "13", "dim": "ctx", "title": "Contexte du Ménage et Dépenses", "spi": "Un <b>module contextuel</b> : profil socioéconomique utilisé pour interpréter et désagréger tous les autres résultats.", "concept": "Le profil socioéconomique du ménage, y compris les dépenses mensuelles.", "intro": "Le dernier module saisit le contexte au niveau du ménage — notamment les dépenses mensuelles totales comme indicateur du niveau de vie — ainsi que la zone d'enquête. Ces variables nous permettent de croiser tous les autres résultats par niveau économique et lieu, ce qui transforme les réponses brutes en analyse d'équité.", "craft": "Les dépenses sont demandées par tranches, pas en chiffres exacts, pour faciliter et rendre moins intrusif le moment de répondre — lisez les tranches et laissez le répondant se situer. Confirmez toujours la zone d'enquête, car toute l'analyse est organisée zone par zone.", "indicators": [{"code": "Q87", "label": "Niveau de vie (dépenses)", "measures": "Dépenses mensuelles totales du foyer, utilisées comme indicateur du niveau de vie.", "question": "Thinking of a typical month, how much does your household spend in total (food, transportation, utilities, rent, education, health, other)? [MRU — New Ouguiya]", "options": ["< 3,000", "3,000–4,499", "4,500–6,999", "7,000–9,999", "10,000–14,999", "15,000–29,999", "30,000–59,999", "≥ 60,000", "Don't know/No Response"], "mtype": "fact", "mtype_fr": "Fait"}, {"code": "Q93", "label": "Zone d'enquête", "measures": "La zone géographique à laquelle appartient le foyer — le socle de toute l'analyse zone par zone.", "question": "", "options": ["Zone A", "Zone B", "Zone C", "Zone E", "Zone F", "Zone G"], "mtype": "fact", "mtype_fr": "Fait"}]}];
+const DIM = {
+  bhn:{name:"Besoins Humains Fondamentaux", q:"Tout le monde dispose-t-il du nécessaire pour survivre ?", comps:[["Nutrition et Soins Médicaux de Base","NBMC"],["Eau et Assainissement","EAU"],["Logement","LOG"],["Sécurité Personnelle","SÉC"]]},
+  fow:{name:"Fondements du Bien-être", q:"Les conditions d'une vie meilleure sont-elles réunies ?", comps:[["Accès aux Connaissances de Base","CONN"],["Information et Communications","ICT"],["Santé et Bien-être","BIEN"],["Qualité Environnementale","ENV"]]},
+  opp:{name:"Opportunités", q:"Chacun peut-il réaliser son plein potentiel ?", comps:[["Droits Personnels","DRTS"],["Liberté et Choix Personnels","LIB"],["Inclusion","INCL"],["Accès à l'Éducation Supérieure","ÉDU+"]]}
+};
+const DIMORD=["bhn","fow","opp"];
+const DIMLABEL={bhn:"Besoins Humains Fondamentaux",fow:"Fondements du Bien-être",opp:"Opportunités",ctx:"Modules Contextuels"};
+const MTAG_FR={fact:"Fait",perception:"Perception",experience:"Vécu"};
+
+document.getElementById('threeQ').innerHTML = DIMORD.map((d,i)=>`
+  <div class="q dim-${d}"><div class="k">Étape ${i+1}</div>
+  <div class="t">${DIM[d].name}</div><p>${DIM[d].q}</p></div>`).join('');
+
+document.getElementById('frameworkGrid').innerHTML = DIMORD.map((d,i)=>`
+  <div class="dim dim-${d}">
+    <div class="dh"><span class="num">${i+1}</span><span class="dt">${DIM[d].name}</span>
+      <span class="dq">${DIM[d].q}</span></div>
+    <div class="comps">${DIM[d].comps.map(c=>`<div class="cp"><span>${c[1]}</span>${c[0]}</div>`).join('')}</div>
+  </div>`).join('');
+
+const groups={bhn:[],fow:[],opp:[],ctx:[]};
+DATA.forEach(c=>groups[c.dim].push(c));
+const navColors={bhn:'#C2772B',fow:'#2E8B7E',opp:'#5557C2',ctx:'#6E7E84'};
+let navHTML=`<div class="nav-grp"><h4 style="--gc:#2E8B7E">Orientation</h4>
+  <a href="#start"><span class="n">→</span>Accueil</a>
+  <a href="#about"><span class="n">→</span>Ce que l'Indice mesure</a>
+  <a href="#framework"><span class="n">→</span>Le cadre</a>
+  <a href="#howto"><span class="n">→</span>Comment lire une fiche</a></div>`;
+['bhn','fow','opp','ctx'].forEach(d=>{
+  if(!groups[d].length) return;
+  navHTML+=`<div class="nav-grp"><h4 style="--gc:${navColors[d]}">${DIMLABEL[d]}</h4>`+
+    groups[d].map(c=>`<a href="#c-${c.id}"><span class="n">${c.num}</span>${c.title}</a>`).join('')+`</div>`;
+});
+navHTML+=`<div class="nav-grp"><h4 style="--gc:#5557C2">Pratique</h4>
+  <a href="#ethics"><span class="n">→</span>Discipline de l'enquêteur</a></div>`;
+document.getElementById('nav').innerHTML=navHTML;
+
+function chips(opts){
+  if(!opts||!opts.length) return '';
+  return `<div class="scale"><div class="sl">③ Échelle de réponse</div>`+
+    opts.map(o=>{const dk=/ne sait pas|pas de réponse|don't know|no response/i.test(o);
+      return `<span class="chip ${dk?'dk':''}">${o}</span>`;}).join('')+`</div>`;
+}
+function indCard(it){
+  const mtagLabel = MTAG_FR[it.mtype]||it.mtype;
+  return `<div class="ind">
+    <div class="ind-top">
+      <span class="ind-code">${it.code}</span>
+      <div class="ind-main"><div class="ind-label">${it.label}</div></div>
+      <span class="mtag ${it.mtype}">${mtagLabel}</span>
+    </div>
+    <div class="ind-body">
+      ${it.question?`<div class="slab read"><div class="sl">① À lire à voix haute</div><div class="qtext">${it.question}</div></div>
+      <div class="lens">mesure →</div>`:''}
+      <div class="slab meas"><div class="sl">② Ce que l'on mesure</div><div class="mtext">${it.measures}</div></div>
+      ${chips(it.options)}
+    </div>
+  </div>`;
+}
+function rosterBlock(c){
+  return `<div class="roster">`+c.roster_groups.map(g=>`
+    <div class="rgrp">
+      <h5>${g[0]}</h5>
+      <div class="rm">${g[1]}</div>
+      <div class="rwhy"><b>Pourquoi c'est important : </b>${g[2]}</div>
+      <div class="rtip"><b>Note de terrain · </b>${g[3]}</div>
+    </div>`).join('')+
+    `<div class="disag"><span class="d">par sexe</span><span class="d">enfants</span><span class="d">adolescents</span><span class="d">jeunes adultes</span><span class="d">adultes</span></div>`+
+    `</div>`;
+}
+
+const compHTML=DATA.map(c=>{
+  const inner=c.roster?rosterBlock(c):`<div class="inds">${c.indicators.map(indCard).join('')}</div>`;
+  return `<section class="comp dim-${c.dim}" id="c-${c.id}">
+    <div class="comp-head">
+      <div class="bignum">${c.num}</div>
+      <div class="ch-body">
+        <span class="dim-pill">${DIMLABEL[c.dim]}</span>
+        <h3>${c.title}</h3>
+        <div class="concept-line">${c.concept}</div>
+        <div class="spi-map">${c.spi}</div>
+      </div>
+    </div>
+    <p class="comp-intro">${c.intro}</p>
+    <div class="craft"><div class="ct">⚑ Conseils de terrain pour cette section</div><p>${c.craft}</p></div>
+    ${inner}
+    <div id="quiz-${c.id}"></div>
+    <div class="review-row">
+      <button class="btn-rev" data-id="${c.id}"><span class="pl">Marquer ce composant comme révisé</span><span class="ck">✓ Révisé</span></button>
+      <span class="review-note">Suivez votre progression sur les 13 sections.</span>
+    </div>
+  </section>`;
+}).join('');
+document.getElementById('components').innerHTML=compHTML;
+document.getElementById('ptotal').textContent=DATA.length;
+
+function buildQuiz(c){
+  const pool=(c.indicators||[]).filter(i=>i.question&&i.label);
+  if(pool.length<3) return;
+  const shuffled=[...pool].sort(()=>Math.random()-.5).slice(0,3);
+  const allLabels=pool.map(i=>i.label);
+  const host=document.getElementById('quiz-'+c.id);
+  let html=`<div class="quiz dim-${c.dim}">
+    <div class="qh">◆ Vérification rapide — identifiez le concept</div>
+    <h4>Que mesure vraiment cette question ?</h4>
+    <div class="qsub">Lisez chaque question comme un répondant l'entendrait, puis choisissez le concept qu'elle mesure.</div>`;
+  shuffled.forEach((item)=>{
+    const others=allLabels.filter(l=>l!==item.label).sort(()=>Math.random()-.5).slice(0,2);
+    const opts=[item.label,...others].sort(()=>Math.random()-.5);
+    html+=`<div class="qitem"><div class="qq"><span class="qc">${item.code}</span><em>"${item.question}"</em></div>
+      <div class="opts">`+
+      opts.map(o=>`<button class="opt" data-correct="${o===item.label?1:0}" data-ans="${encodeURIComponent(item.measures)}">${o}</button>`).join('')+
+      `</div></div>`;
+  });
+  html+=`<div class="qdone" id="qd-${c.id}"></div></div>`;
+  host.innerHTML=html;
+  const items=host.querySelectorAll('.qitem');
+  let answered=0,correct=0;
+  items.forEach(qi=>{
+    const btns=qi.querySelectorAll('.opt');
+    btns.forEach(b=>b.addEventListener('click',()=>{
+      if(qi.dataset.done) return;
+      qi.dataset.done=1; answered++;
+      const isC=b.dataset.correct==='1';
+      if(isC) correct++;
+      btns.forEach(x=>{
+        x.disabled=true;
+        if(x.dataset.correct==='1'){x.classList.add('correct');
+          x.innerHTML+=`<span class="fb">${decodeURIComponent(x.dataset.ans)}</span>`;}
+      });
+      if(!isC) b.classList.add('wrong');
+      if(answered===items.length){
+        document.getElementById('qd-'+c.id).innerHTML=`Vous avez identifié <b>${correct} concept${correct>1?'s':''} sur ${items.length}</b>. ${correct===items.length?'Excellent — vous maîtrisez le contenu de cette section.':'Relisez les fiches ci-dessus et vous l\'aurez.'}`;
+      }
+    }));
+  });
+}
+DATA.forEach(buildQuiz);
+
+const reviewed=new Set();
+function refreshProg(){
+  document.getElementById('pcount').textContent=reviewed.size;
+  document.getElementById('pbar').style.width=(reviewed.size/DATA.length*100)+'%';
+}
+document.querySelectorAll('.btn-rev').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const id=b.dataset.id;
+    if(reviewed.has(id)){reviewed.delete(id);b.classList.remove('done');}
+    else{reviewed.add(id);b.classList.add('done');}
+    refreshProg();
+  });
+});
+
+const navLinks=[...document.querySelectorAll('.nav a')];
+const secIds=navLinks.map(a=>a.getAttribute('href').slice(1));
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){const id=e.target.id;
+    navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));}});
+},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+secIds.forEach(id=>{const el=document.getElementById(id);if(el) obs.observe(el);});
+
+const side=document.getElementById('side'),scrim=document.getElementById('scrim'),mb=document.getElementById('menuBtn');
+function toggleMenu(open){side.classList.toggle('open',open);scrim.classList.toggle('open',open);}
+mb.addEventListener('click',()=>toggleMenu(!side.classList.contains('open')));
+scrim.addEventListener('click',()=>toggleMenu(false));
+document.getElementById('nav').addEventListener('click',e=>{if(e.target.closest('a')) toggleMenu(false);});
+</script>
+</body>
+</html>
